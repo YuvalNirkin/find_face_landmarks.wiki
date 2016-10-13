@@ -1,4 +1,3 @@
-# MATLAB Tutorial
 ## Quick start
 The simplest way to use the function is by feeding it the path of the model file and a path to a video file to process:
 
