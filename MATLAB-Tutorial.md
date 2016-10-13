@@ -26,9 +26,9 @@ It is also possible to process directly from a live camera stream. For a camera 
 ## Saving and Loading
 Finding face landmarks can be a slow process on high resolution sequences.
 Also for finding small faces it is required to process the sequences in different scales.
-In the following example, a video file will be processed in 2 different scales, the landmarks from the scale where more faces were found will be saved to file in the original sequence resolution, the landmarks will then be read and displayed:
+In the following example, a video file will be processed in the original scale and in a multiple of 2, the landmarks from the scale where more faces were found will be saved to file in the original sequence resolution, the landmarks will then be read and displayed:
 
     modelFile = 'path/to/shape_predictor_68_face_landmarks.dat';
-    sfl_cache('video.mp4', modelFile);
+    sfl_cache('video.mp4', modelFile, 'scales', 1:2);
     frames = find_face_landmarks('video.mp4');
     show_face_landmarks('video.mp4', frames);
