@@ -1,4 +1,5 @@
 ## Quick start
+First make sure to download the landmarks model file: [shape_predictor_68_face_landmarks.dat](http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2).
 The simplest way to use the function is by feeding it the path of the model file and a path to a video file to process:
 
     modelFile = 'path/to/shape_predictor_68_face_landmarks.dat';
