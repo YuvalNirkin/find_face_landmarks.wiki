@@ -1,8 +1,13 @@
 ## Quick start
-First make sure to download the landmarks model file: [shape_predictor_68_face_landmarks.dat](http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2).
-The simplest way to use the function is by feeding it the path of the model file and a path to a video file to process:
+First make sure to download the landmarks model file: [shape_predictor_68_face_landmarks.dat](http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2).   
+The simplest way to use the function is by feeding it the path of the model file and an image to process:
 ```Matlab
 modelFile = 'path/to/shape_predictor_68_face_landmarks.dat';
+I = imread('dataset_dir/img_01.jpg');
+frame = find_face_landmarks(modelFile, I);
+```
+For video files:
+```Matlab
 frames = find_face_landmarks(modelFile, 'video.mp4');
 show_face_landmarks('video.mp4', frames);
 ```
@@ -13,19 +18,19 @@ Single image:
 ```Matlab
 frames = find_face_landmarks(modelFile, 'img.jpg');
 ```
+Multiple images (img_00.jpg, img_01.jpg, img_02.jpg, ...):
 Regular expression. For example all jpg images:
 ```Matlab
-frames = find_face_landmarks(modelFile, '.*jpg');
-```
-
-All images in a directory:
-```Matlab
-frames = find_face_landmarks(modelFile, 'dataset_dir');
+frames = find_face_landmarks(modelFile, 'dataset_dir/img_%02d.jpg');
 ```
 
 It is also possible to process directly from a live camera stream. For a camera with device id 0:
 ```Matlab
 frames = find_face_landmarks(modelFile, 0);
+```
+To initialize landmarks model file to save time for future calls:
+```Matlab
+find_face_landmarks(modelFile);
 ```
 
 ## Saving and Loading
