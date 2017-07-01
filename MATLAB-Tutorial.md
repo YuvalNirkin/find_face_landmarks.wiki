@@ -19,11 +19,9 @@ Single image:
 frames = find_face_landmarks(modelFile, 'img.jpg');
 ```
 Multiple images (img_00.jpg, img_01.jpg, img_02.jpg, ...):
-Regular expression. For example all jpg images:
 ```Matlab
 frames = find_face_landmarks(modelFile, 'dataset_dir/img_%02d.jpg');
 ```
-
 It is also possible to process directly from a live camera stream. For a camera with device id 0:
 ```Matlab
 frames = find_face_landmarks(modelFile, 0);
